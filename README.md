@@ -6,9 +6,13 @@
 
 **Final report (PDF):** [Recursive Leverage in Yield-Bearing Stablecoins: Proof of Concept and Empirical Analysis](paper/Recursive_Leverage_in_Yield_Bearing_Stablecoins__Proof_of_Concept_and_Empirical_Analysis.pdf)
 
-**Grade:** 5.50 / 6. The findings were published as *How Whales Loop Yield-Bearing Stablecoins, Step by Step* (K. Gogol, D. Rymarczyk, I. Kristo), Stablewatch industry research report, October 2026.
+**Grade:** 5.50 / 6. The findings were published as [*How Whales Loop Yield-Bearing Stablecoins, Step by Step*](https://www.stablewatch.io/research/how-whales-loop-yield-bearing-stablecoins) (K. Gogol, D. Rymarczyk, I. Kristo), Stablewatch industry research report, October 2026.
 
 Public repository for the MSc project code, analysis notebooks, and the submitted write-up.
+
+![Aave sUSDe stress test: collateral liquidated by price drop](analysis/full-holder-analysis/output/aave_price_shock_stress_test.png)
+
+*Cumulative Aave sUSDe collateral that becomes liquidatable as the collateral price falls (stablecoin debt only, snapshot of 14 July 2026). Almost all of it is liquidated within the first 6% of price drop.*
 
 ---
 
@@ -22,9 +26,10 @@ We study who does this on Ethereum, whether a small set of shared strategy patte
 
 ## Key Findings
 
-- **Data:** a daily panel of the 23 largest leveraged holders (2,506 holder-days), built from on-chain events, prices, borrow rates and health factors.
+- **Data:** a daily panel of the 23 largest leveraged holders (2,506 holder-days, 29 March 2024 to 27 June 2026), built from on-chain events, prices, borrow rates and health factors.
 - **Risk is concentrated:** in the high-risk bands, 13% of Aave positions hold 97% of the value.
-- **Small moves, large exposure:** no liquidations happened in the sample, but a 3 to 5% price fall would raise liquidatable Aave collateral from about $40M to over $510M.
+- **Small moves, large exposure:** none of the 23 wallets was liquidated in the report window, but a 3 to 5% price fall would raise liquidatable Aave collateral from about $40M to over $510M.
+- **Update, November 2026:** after the report I extended the data to 21 November 2026 for the same 23 wallets. Still no liquidations. A 24th Morpho wallet I added (sUSDe/PYUSD) was partly liquidated on 31 May 2026. Its daily health factor never closed below about 1.02, so my guess is a brief intraday move rather than a slow slide. The extended window has not been merged into this repository's analysis yet, so every other figure here is from the report window.
 - **Three behaviours:** HDBSCAN on 12 standardised features finds low-leverage holding, active looping, and holding at max leverage near liquidation. The first clustering mostly grouped days from the same wallet, which was corrected before treating clusters as strategies.
 - **Prediction:** XGBoost flags stressed days (ROC-AUC 0.977) and risk rebalancing (0.901). SHAP shows stress is driven by yield and borrow rates, not by leverage itself.
 - **Leakage check:** the first stressed-day model scored a perfect 1.000 because of target leakage. Removing the leaking features gave the 0.977 above.
